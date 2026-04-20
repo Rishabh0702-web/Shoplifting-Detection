@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Smart Intelligent Guard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --c-bg-0: #0b0e14;
+            --c-bg-1: #141820;
+            --c-bg-2: #1c2130;
+            --c-border: #2a3040;
+            --c-text-0: #f0f2f5;
+            --c-text-1: #c0c8d8;
+            --c-text-2: #7a849a;
+            --c-blue: #3e8bff;
+            --c-red: #e5484d;
+            --c-red-bg: rgba(229,72,77,0.12);
+            --font: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font);
+            background: var(--c-bg-0);
+            color: var(--c-text-0);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .login-card {
+            background: var(--c-bg-1);
+            border: 1px solid var(--c-border);
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--c-red) 0%, #ff6b6b 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        .brand-text {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .login-subtitle {
+            color: var(--c-text-2);
+            font-size: 14px;
+            margin-bottom: 32px;
+            margin-left: 46px;
+        }
+
+        .error-box {
+            background: var(--c-red-bg);
+            border: 1px solid rgba(229,72,77,0.2);
+            color: var(--c-red);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--c-text-2);
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--c-bg-0);
+            border: 1px solid var(--c-border);
+            color: var(--c-text-0);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: var(--font);
+            transition: border-color 0.15s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--c-blue);
+            box-shadow: 0 0 0 3px rgba(62,139,255,0.15);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 11px;
+            background: var(--c-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font);
+            transition: background 0.15s;
+        }
+
+        .btn-login:hover {
+            background: #2d7ae8;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 11px;
+            color: var(--c-text-2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="login-brand">
+        <div class="brand-mark">SG</div>
+        <div class="brand-text">Smart Guard</div>
+    </div>
+    <div class="login-subtitle">Sign in to Security Operations Center</div>
+
+    {% if form.errors %}
+        <div class="error-box">Invalid username or password. Please try again.</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_username">Username</label>
+            {{ form.username }}
+        </div>
+        <div class="form-group">
+            <label for="id_password">Password</label>
+            {{ form.password }}
+        </div>
+        <button type="submit" class="btn-login">Sign In</button>
+    </form>
+
+    <div class="footer-note">Authorized personnel only</div>
+</div>
+
+</body>
+</html>

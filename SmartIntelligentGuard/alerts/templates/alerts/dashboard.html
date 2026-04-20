@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIG - Security Operations Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* ═══════════════════════════════════════════════
+           DESIGN SYSTEM
+           ═══════════════════════════════════════════════ */
+        :root {
+            --c-bg-0: #0b0e14;
+            --c-bg-1: #141820;
+            --c-bg-2: #1c2130;
+            --c-bg-3: #252b3b;
+            --c-border: #2a3040;
+            --c-border-focus: #3d4659;
+
+            --c-text-0: #f0f2f5;
+            --c-text-1: #c0c8d8;
+            --c-text-2: #7a849a;
+
+            --c-red:    #e5484d;
+            --c-red-bg: rgba(229,72,77,0.12);
+            --c-amber:  #f5a623;
+            --c-amber-bg: rgba(245,166,35,0.12);
+            --c-green:  #30a46c;
+            --c-green-bg: rgba(48,164,108,0.12);
+            --c-blue:   #3e8bff;
+            --c-blue-bg: rgba(62,139,255,0.12);
+            --c-purple: #8b5cf6;
+            --c-purple-bg: rgba(139,92,246,0.12);
+            --c-cyan:   #06b6d4;
+            --c-cyan-bg: rgba(6,182,212,0.12);
+
+            --radius: 10px;
+            --font: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font);
+            background: var(--c-bg-0);
+            color: var(--c-text-0);
+            font-size: 14px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--c-bg-3); border-radius: 3px; }
+
+        /* ═══════════════════════════════════════════════
+           LAYOUT SHELL
+           ═══════════════════════════════════════════════ */
+        .shell {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            width: 240px;
+            background: var(--c-bg-1);
+            border-right: 1px solid var(--c-border);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 100;
+            transition: transform 0.25s ease;
+        }
+
+        .sidebar-brand {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid var(--c-border);
+            margin-bottom: 8px;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--c-text-0);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--c-red) 0%, #ff6b6b 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--c-text-2);
+            margin-top: 4px;
+            margin-left: 40px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 8px 12px;
+        }
+
+        .nav-label {
+            color: var(--c-text-2);
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 8px 6px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--c-text-1);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.15s ease;
+        }
+
+        .nav-item:hover { background: var(--c-bg-2); }
+        .nav-item.active {
+            background: var(--c-blue-bg);
+            color: var(--c-blue);
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--c-red);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 12px 16px;
+            border-top: 1px solid var(--c-border);
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: default;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--c-bg-3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--c-blue);
+        }
+
+        .user-info { flex: 1; }
+        .user-name { font-size: 13px; font-weight: 600; }
+        .user-role { font-size: 11px; color: var(--c-text-2); }
+
+        .btn-logout {
+            display: block;
+            text-align: center;
+            padding: 8px;
+            margin-top: 8px;
+            background: var(--c-bg-2);
+            color: var(--c-text-1);
+            border: 1px solid var(--c-border);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+
+        .btn-logout:hover {
+            background: var(--c-red-bg);
+            color: var(--c-red);
+            border-color: var(--c-red);
+        }
+
+        /* ── MAIN CONTENT ── */
+        .main {
+            flex: 1;
+            margin-left: 240px;
+            padding: 24px;
+            max-width: 1440px;
+        }
+
+        /* ── TOP BAR ── */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .topbar-left h2 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .topbar-left p {
+            font-size: 13px;
+            color: var(--c-text-2);
+            margin-top: 2px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .system-status.online {
+            background: var(--c-green-bg);
+            color: var(--c-green);
+            border: 1px solid rgba(48,164,108,0.2);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--c-green);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .btn-refresh {
+            padding: 6px 14px;
+            background: var(--c-bg-2);
+            border: 1px solid var(--c-border);
+            color: var(--c-text-1);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            font-family: var(--font);
+            transition: all 0.15s;
+        }
+
+        .btn-refresh:hover {
+            background: var(--c-bg-3);
+            color: var(--c-text-0);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            padding: 6px 10px;
+            background: var(--c-bg-2);
+            border: 1px solid var(--c-border);
+            color: var(--c-text-1);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* ═══════════════════════════════════════════════
+           STAT CARDS
+           ═══════════════════════════════════════════════ */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--c-bg-1);
+            border: 1px solid var(--c-border);
+            border-radius: var(--radius);
+            padding: 18px;
+        }
+
+        .stat-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--c-text-2);
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-footer {
+            font-size: 11px;
+            color: var(--c-text-2);
+        }
+
+        .stat-card.red .stat-icon { background: var(--c-red-bg); }
+        .stat-card.red .stat-value { color: var(--c-red); }
+        .stat-card.amber .stat-icon { background: var(--c-amber-bg); }
+        .stat-card.amber .stat-value { color: var(--c-amber); }
+        .stat-card.green .stat-icon { background: var(--c-green-bg); }
+        .stat-card.green .stat-value { color: var(--c-green); }
+        .stat-card.blue .stat-icon { background: var(--c-blue-bg); }
+        .stat-card.blue .stat-value { color: var(--c-blue); }
+        .stat-card.purple .stat-icon { background: var(--c-purple-bg); }
+        .stat-card.purple .stat-value { color: var(--c-purple); }
+        .stat-card.cyan .stat-icon { background: var(--c-cyan-bg); }
+        .stat-card.cyan .stat-value { color: var(--c-cyan); }
+
+        /* ═══════════════════════════════════════════════
+           MAIN GRID (Feed + Sidebar)
+           ═══════════════════════════════════════════════ */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        /* ── CARD COMPONENT ── */
+        .card {
+            background: var(--c-bg-1);
+            border: 1px solid var(--c-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .card-head {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--c-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-head-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--c-text-1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-body { padding: 18px; }
+        .card-body.compact { padding: 0; }
+
+        /* ── LIVE FEED ── */
+        .feed-container {
+            background: #000;
+            aspect-ratio: 16 / 9;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feed-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .feed-overlay {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .feed-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .feed-badge.live {
+            color: var(--c-red);
+        }
+
+        .feed-badge.live .rec-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--c-red);
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        .feed-badge.info {
+            color: var(--c-text-1);
+        }
+
+        .feed-controls-bar {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .btn-sm {
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 500;
+            background: var(--c-bg-2);
+            border: 1px solid var(--c-border);
+            color: var(--c-text-1);
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--font);
+            transition: all 0.15s;
+        }
+
+        .btn-sm:hover {
+            background: var(--c-bg-3);
+            color: var(--c-text-0);
+        }
+
+        /* ── SIDEBAR PANELS ── */
+        .side-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .chart-box {
+            height: 200px;
+            position: relative;
+        }
+
+        /* Quick Stats List */
+        .quick-list {
+            list-style: none;
+        }
+
+        .quick-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--c-border);
+            font-size: 13px;
+        }
+
+        .quick-list li:last-child { border-bottom: none; }
+
+        .ql-label { color: var(--c-text-2); }
+        .ql-value { font-weight: 600; }
+
+        /* ═══════════════════════════════════════════════
+           INCIDENT TABLE
+           ═══════════════════════════════════════════════ */
+        .table-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--c-border);
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-pill {
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 500;
+            background: var(--c-bg-0);
+            color: var(--c-text-2);
+            border: 1px solid var(--c-border);
+            cursor: pointer;
+            font-family: var(--font);
+            transition: all 0.15s;
+        }
+
+        .filter-pill:hover {
+            color: var(--c-text-0);
+            border-color: var(--c-border-focus);
+        }
+
+        .filter-pill.active {
+            background: var(--c-blue);
+            color: #fff;
+            border-color: var(--c-blue);
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            padding: 10px 18px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--c-text-2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--c-bg-0);
+            border-bottom: 1px solid var(--c-border);
+            position: sticky;
+            top: 0;
+        }
+
+        .data-table td {
+            padding: 10px 18px;
+            border-bottom: 1px solid var(--c-border);
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table tbody tr {
+            transition: background 0.1s;
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--c-bg-2);
+        }
+
+        .time-cell {
+            white-space: nowrap;
+            color: var(--c-text-2);
+            font-size: 12px;
+        }
+
+        .time-cell strong {
+            display: block;
+            color: var(--c-text-0);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .b-red    { background: var(--c-red-bg); color: var(--c-red); }
+        .b-amber  { background: var(--c-amber-bg); color: var(--c-amber); }
+        .b-green  { background: var(--c-green-bg); color: var(--c-green); }
+        .b-blue   { background: var(--c-blue-bg); color: var(--c-blue); }
+        .b-purple { background: var(--c-purple-bg); color: var(--c-purple); }
+        .b-cyan   { background: var(--c-cyan-bg); color: var(--c-cyan); }
+
+        /* Confidence bar */
+        .conf-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 120px;
+        }
+
+        .conf-track {
+            flex: 1;
+            height: 5px;
+            background: var(--c-bg-0);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .conf-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .conf-value {
+            font-size: 12px;
+            font-weight: 600;
+            min-width: 36px;
+            text-align: right;
+        }
+
+        /* Thumbnail */
+        .thumb {
+            height: 46px;
+            border-radius: 4px;
+            border: 1px solid var(--c-border);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .thumb:hover {
+            border-color: var(--c-blue);
+            box-shadow: 0 0 0 2px var(--c-blue-bg);
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--c-text-2);
+        }
+
+        /* ═══════════════════════════════════════════════
+           MODAL
+           ═══════════════════════════════════════════════ */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(11,14,20,0.92);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-img {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 8px;
+            border: 1px solid var(--c-border);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+
+        .modal-close {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            color: var(--c-text-2);
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 10000;
+            background: var(--c-bg-2);
+            border: 1px solid var(--c-border);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .modal-close:hover {
+            background: var(--c-red-bg);
+            color: var(--c-red);
+            border-color: var(--c-red);
+        }
+
+        /* ═══════════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════════ */
+        @media (max-width: 1280px) {
+            .content-grid {
+                grid-template-columns: 1fr 320px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .stats-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .side-stack {
+                flex-direction: row;
+            }
+            .side-stack > .card {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main {
+                margin-left: 0;
+                padding: 16px;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .side-stack {
+                flex-direction: column;
+            }
+            .topbar {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .stat-value { font-size: 22px; }
+            .filter-pills { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+        }
+
+        /* ── TABLE ROW ANIMATION ── */
+        @keyframes rowFlash {
+            0% { background: var(--c-red-bg); }
+            100% { background: transparent; }
+        }
+
+        .row-new {
+            animation: rowFlash 2s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="shell">
+    <!-- ═══ SIDEBAR ═══ -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-name">
+                <div class="brand-mark">SG</div>
+                Smart Guard
+            </div>
+            <div class="brand-sub">Security Operations Center</div>
+        </div>
+
+        <div class="sidebar-nav">
+            <div class="nav-label">Monitoring</div>
+            <a class="nav-item active" href="#">
+                <span class="nav-icon">📊</span>
+                Dashboard
+            </a>
+            <a class="nav-item" href="#liveFeedCard" onclick="document.getElementById('liveFeedCard').scrollIntoView({behavior:'smooth'})">
+                <span class="nav-icon">📹</span>
+                Live Feed
+            </a>
+            <a class="nav-item" href="#incidentCard" onclick="document.getElementById('incidentCard').scrollIntoView({behavior:'smooth'})">
+                <span class="nav-icon">📋</span>
+                Incident Log
+                <span class="nav-badge" id="sidebarAlertCount">{{ today_count }}</span>
+            </a>
+
+            <div class="nav-label">Cameras</div>
+            <a class="nav-item {% if selected_cam == 'all' %}active{% endif %}" href="?camera=all">
+                <span class="nav-icon">📷</span>
+                All Cameras
+            </a>
+            {% for cam in cameras %}
+            <a class="nav-item {% if selected_cam == cam.id %}active{% endif %}" href="?camera={{ cam.id }}">
+                <span class="nav-icon">📹</span>
+                {{ cam.name }}
+                {% if cam.count > 0 %}<span class="nav-badge">{{ cam.count }}</span>{% endif %}
+            </a>
+            {% endfor %}
+
+            <div class="nav-label">Analysis</div>
+            <a class="nav-item" href="#chartsSection" onclick="document.getElementById('chartsSection').scrollIntoView({behavior:'smooth'})">
+                <span class="nav-icon">📈</span>
+                Analytics
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-badge">
+                <div class="user-avatar">{{ username|make_list|first|upper }}</div>
+                <div class="user-info">
+                    <div class="user-name">{{ username }}</div>
+                    <div class="user-role">Administrator</div>
+                </div>
+            </div>
+            <a href="{% url 'logout' %}" class="btn-logout">Sign Out</a>
+        </div>
+    </nav>
+
+    <!-- ═══ MAIN PANEL ═══ -->
+    <div class="main">
+        <!-- Top Bar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+                <h2>Dashboard</h2>
+                <p id="dateTime"></p>
+            </div>
+            <div class="topbar-actions">
+                <div class="system-status online">
+                    <div class="status-dot"></div>
+                    System Active
+                </div>
+                <button class="btn-refresh" onclick="location.reload()">↻ Refresh</button>
+            </div>
+        </div>
+
+        <!-- ═══ STATS ROW ═══ -->
+        <div class="stats-row">
+            <div class="stat-card blue">
+                <div class="stat-card-head">
+                    <span class="stat-label">Today's Alerts</span>
+                    <div class="stat-icon">🔔</div>
+                </div>
+                <div class="stat-value" id="statToday">{{ today_count }}</div>
+                <div class="stat-footer">Total: {{ total }} all time</div>
+            </div>
+            <div class="stat-card amber">
+                <div class="stat-card-head">
+                    <span class="stat-label">Loitering</span>
+                    <div class="stat-icon">🚶</div>
+                </div>
+                <div class="stat-value">{{ loiter_count }}</div>
+                <div class="stat-footer">Threshold: {{ LOITER_TIME|default:10 }}s</div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-card-head">
+                    <span class="stat-label">Bag Alerts</span>
+                    <div class="stat-icon">🎒</div>
+                </div>
+                <div class="stat-value">{{ bag_count }}</div>
+                <div class="stat-footer">Concealment detected</div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-card-head">
+                    <span class="stat-label">Trial Room</span>
+                    <div class="stat-icon">🚪</div>
+                </div>
+                <div class="stat-value">{{ trial_count }}</div>
+                <div class="stat-footer">Extended stay warnings</div>
+            </div>
+            <div class="stat-card cyan">
+                <div class="stat-card-head">
+                    <span class="stat-label">Tag Removal</span>
+                    <div class="stat-icon">🏷️</div>
+                </div>
+                <div class="stat-value">{{ tag_count }}</div>
+                <div class="stat-footer">Suspicious crouch events</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-card-head">
+                    <span class="stat-label">Avg. Confidence</span>
+                    <div class="stat-icon">🎯</div>
+                </div>
+                <div class="stat-value">{{ avg_conf }}%</div>
+                <div class="stat-footer">Uptime: {{ uptime_str }}</div>
+            </div>
+        </div>
+
+        <!-- ═══ FEED + SIDEBAR ═══ -->
+        <div class="content-grid">
+            <!-- Live Feed -->
+            <div class="card" id="liveFeedCard">
+                <div class="card-head">
+                    <span class="card-head-title">Live Camera Feed {% if selected_cam != 'all' %}— {{ selected_cam }}{% endif %}</span>
+                    <div class="feed-controls-bar">
+                        {% for cam in cameras %}
+                        <button class="btn-sm {% if selected_cam == cam.id or selected_cam == 'all' and forloop.first %}" style="border-color:var(--c-blue);color:var(--c-blue){% endif %}" onclick="switchFeed('{{ cam.id }}','{{ cam.name }}')">{{ cam.name|truncatechars:12 }}</button>
+                        {% endfor %}
+                        <button class="btn-sm" id="toggleFeedBtn" onclick="toggleFeed()">⏸ Pause</button>
+                        <button class="btn-sm" onclick="openModal(document.getElementById('liveFeedImg').src)">⛶ Expand</button>
+                    </div>
+                </div>
+                <div class="card-body compact">
+                    <div class="feed-container">
+                        <img id="liveFeedImg" src="{% url 'screenshot' feed_frame %}" alt="Camera Feed Offline">
+                        <div class="feed-overlay">
+                            <div class="feed-badge live"><div class="rec-dot"></div> LIVE</div>
+                            <div class="feed-badge info" id="feedCamLabel">{% if selected_cam != 'all' %}{{ selected_cam }}{% else %}cam1{% endif %}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Panels -->
+            <div class="side-stack" id="chartsSection">
+                <div class="card">
+                    <div class="card-head">
+                        <span class="card-head-title">Event Breakdown</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-box">
+                            <canvas id="doughnutChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <span class="card-head-title">System Info</span>
+                    </div>
+                    <div class="card-body compact">
+                        <ul class="quick-list">
+                            <li>
+                                <span class="ql-label">Uptime</span>
+                                <span class="ql-value">{{ uptime_str }}</span>
+                            </li>
+                            <li>
+                                <span class="ql-label">Total (All Time)</span>
+                                <span class="ql-value">{{ total }}</span>
+                            </li>
+                            <li>
+                                <span class="ql-label">Avg. Confidence</span>
+                                <span class="ql-value">{{ avg_conf }}%</span>
+                            </li>
+                            <li>
+                                <span class="ql-label">In-Store Eating</span>
+                                <span class="ql-value">{{ eating_count }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ CHARTS ROW ═══ -->
+        <div class="content-grid" style="margin-bottom: 24px;">
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-head-title">Hourly Activity (24h)</span>
+                </div>
+                <div class="card-body">
+                    <div class="chart-box">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-head-title">7-Day Trend</span>
+                </div>
+                <div class="card-body">
+                    <div class="chart-box">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ INCIDENT LOG ═══ -->
+        <div class="card" id="incidentCard">
+            <div class="table-toolbar">
+                <div class="filter-pills">
+                    <button class="filter-pill active" onclick="filterTable(event,'all')">All</button>
+                    <button class="filter-pill" onclick="filterTable(event,'Loitering')">Loitering</button>
+                    <button class="filter-pill" onclick="filterTable(event,'Bag')">Bag Alert</button>
+                    <button class="filter-pill" onclick="filterTable(event,'Trial')">Trial Room</button>
+                    <button class="filter-pill" onclick="filterTable(event,'Eating')">Eating</button>
+                    <button class="filter-pill" onclick="filterTable(event,'Tag')">Tag Removal</button>
+                </div>
+                <form method="post" action="{% url 'clear_alerts' %}" onsubmit="return confirm('Clear ALL alert history? This cannot be undone.')">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-sm" style="color: var(--c-red);">🗑 Clear History</button>
+                </form>
+            </div>
+
+            <div class="table-scroll" style="max-height: 480px; overflow-y: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Camera</th>
+                            <th>Event Type</th>
+                            <th>Confidence</th>
+                            <th>Evidence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for alert in alerts %}
+                        <tr class="alert-row" data-type="{{ alert.alert_type }}">
+                            <td class="time-cell">
+                                <strong>{{ alert.timestamp|time:"H:i:s" }}</strong>
+                                {{ alert.timestamp|date:"d M Y" }}
+                            </td>
+                            <td>
+                                <span class="badge b-blue" style="font-size:10px;">{{ alert.camera_id|default:'cam1' }}</span>
+                            </td>
+                            <td>
+                                <span class="badge 
+                                    {% if 'Loiter' in alert.alert_type %}b-amber
+                                    {% elif 'Bag' in alert.alert_type %}b-red
+                                    {% elif 'Trial' in alert.alert_type %}b-purple
+                                    {% elif 'Eating' in alert.alert_type %}b-cyan
+                                    {% elif 'Tag' in alert.alert_type %}b-red
+                                    {% else %}b-blue{% endif %}
+                                ">{{ alert.alert_type }}</span>
+                            </td>
+                            <td>
+                                <div class="conf-bar">
+                                    <div class="conf-track">
+                                        <div class="conf-fill" style="width:{{ alert.confidence|floatformat:0 }}%;
+                                            background: {% if alert.confidence >= 85 %}var(--c-red){% elif alert.confidence >= 70 %}var(--c-amber){% else %}var(--c-green){% endif %};
+                                        "></div>
+                                    </div>
+                                    <span class="conf-value">{{ alert.confidence|floatformat:0 }}%</span>
+                                </div>
+                            </td>
+                            <td>
+                                {% if alert.screenshot %}
+                                    <img src="{% url 'screenshot' alert.screenshot %}" class="thumb" alt="Evidence" onclick="openModal('{% url 'screenshot' alert.screenshot %}')">
+                                {% else %}
+                                    <span style="color:var(--c-text-2);font-size:12px;">—</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="no-data">
+                                No incidents recorded yet. System monitoring active.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div><!-- /main -->
+</div><!-- /shell -->
+
+<!-- ═══ Modal ═══ -->
+<div class="modal-backdrop" id="imgModal" onclick="closeModal()">
+    <div class="modal-close" onclick="closeModal()">✕</div>
+    <img id="modalImg" class="modal-img" src="">
+</div>
+
+<script>
+    // ── DATE/TIME ──
+    function updateClock() {
+        const now = new Date();
+        const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+        document.getElementById('dateTime').textContent = now.toLocaleDateString('en-IN', opts);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // ── LIVE FEED (Multi-Camera) ──
+    let currentFeedCam = '{% if selected_cam != "all" %}{{ selected_cam }}{% else %}cam1{% endif %}';
+    let feedActive = true;
+
+    function getFeedUrl() {
+        return '/screenshot/screenshots/latest_frame_' + currentFeedCam + '.jpg?_=' + Date.now();
+    }
+
+    function refreshFeed() {
+        if (!feedActive || document.hidden) return;
+        const img = document.getElementById('liveFeedImg');
+        img.src = getFeedUrl();
+    }
+
+    function switchFeed(camId, camName) {
+        currentFeedCam = camId;
+        document.getElementById('feedCamLabel').textContent = camId;
+        refreshFeed();
+    }
+
+    setInterval(refreshFeed, 1000);
+
+    function toggleFeed() {
+        feedActive = !feedActive;
+        const btn = document.getElementById('toggleFeedBtn');
+        btn.textContent = feedActive ? '⏸ Pause' : '▶ Resume';
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && feedActive) refreshFeed();
+    });
+
+    // ── FILTERING ──
+    function filterTable(e, type) {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        document.querySelectorAll('.alert-row').forEach(row => {
+            row.style.display = (type === 'all' || row.dataset.type.includes(type)) ? '' : 'none';
+        });
+    }
+
+    // ── MODAL ──
+    function openModal(src) {
+        document.getElementById('modalImg').src = src;
+        document.getElementById('imgModal').classList.add('open');
+    }
+    function closeModal() {
+        document.getElementById('imgModal').classList.remove('open');
+        document.getElementById('modalImg').src = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ── CHART.JS CONFIG ──
+    Chart.defaults.color = '#7a849a';
+    Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+    Chart.defaults.font.size = 11;
+
+    // Doughnut
+    const tLabels = [{% for k, v in type_counts.items %}'{{ k }}',{% endfor %}];
+    const tData   = [{% for k, v in type_counts.items %}{{ v }},{% endfor %}];
+
+    new Chart(document.getElementById('doughnutChart'), {
+        type: 'doughnut',
+        data: {
+            labels: tLabels,
+            datasets: [{
+                data: tData,
+                backgroundColor: ['#f5a623','#30a46c','#e5484d','#8b5cf6','#3e8bff','#06b6d4'],
+                borderWidth: 0,
+                hoverOffset: 6,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '72%',
+            plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12 } }
+            }
+        }
+    });
+
+    // Bar Chart (Hourly)
+    const hLabels = [{% for l in hourly_labels %}'{{ l }}',{% endfor %}];
+    const hData   = [{% for v in hourly_values %}{{ v }},{% endfor %}];
+
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: hLabels,
+            datasets: [{
+                data: hData,
+                backgroundColor: '#3e8bff',
+                borderRadius: 3,
+                barPercentage: 0.5,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false }, ticks: { precision: 0 } },
+                x: { grid: { display: false, drawBorder: false } }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // Line Chart (7-Day Trend)
+    const dLabels = [{% for l in daily_labels %}'{{ l }}',{% endfor %}];
+    const dData   = [{% for v in daily_values %}{{ v }},{% endfor %}];
+
+    new Chart(document.getElementById('lineChart'), {
+        type: 'line',
+        data: {
+            labels: dLabels,
+            datasets: [{
+                data: dData,
+                borderColor: '#8b5cf6',
+                backgroundColor: 'rgba(139,92,246,0.1)',
+                fill: true,
+                tension: 0.4,
+                borderWidth: 2,
+                pointRadius: 4,
+                pointBackgroundColor: '#8b5cf6',
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false }, ticks: { precision: 0 } },
+                x: { grid: { display: false, drawBorder: false } }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // ── AUTO-REFRESH DATA (every 10s) ──
+    setInterval(async () => {
+        try {
+            const resp = await fetch("{% url 'api_alerts' %}");
+            if (resp.ok) {
+                const d = await resp.json();
+                document.getElementById('statToday').textContent = d.today_count;
+                document.getElementById('sidebarAlertCount').textContent = d.today_count;
+            }
+        } catch(e) {}
+    }, 10000);
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+2026-04-16 01:46:10 | [cam1] Loitering Detected | Confidence: 81%
+2026-04-16 01:46:15 | [cam1] Loitering Detected | Confidence: 69%
+2026-04-16 01:46:16 | [cam1] Loitering Detected | Confidence: 51%
+2026-04-16 01:46:20 | [cam1] Loitering Detected | Confidence: 81%
+2026-04-16 01:46:21 | [cam1] Loitering Detected | Confidence: 78%
+2026-04-16 01:46:26 | [cam1] Loitering Detected | Confidence: 88%
+2026-04-16 01:46:31 | [cam1] Loitering Detected | Confidence: 91%
+2026-04-16 01:46:36 | [cam1] Loitering Detected | Confidence: 87%
+2026-04-16 02:11:54 | [cam1] Loitering Detected | Confidence: 96%
+2026-04-16 02:11:55 | [cam2] Tag Removal Suspicious | Confidence: 63%
+2026-04-16 02:11:55 | [cam2] Tag Removal Suspicious | Confidence: 81%
+2026-04-16 02:11:59 | [cam1] Loitering Detected | Confidence: 95%
+2026-04-16 02:12:01 | [cam2] Tag Removal Suspicious | Confidence: 63%
+2026-04-16 02:12:04 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 02:12:06 | [cam2] Tag Removal Suspicious | Confidence: 60%
+2026-04-16 02:12:07 | [cam2] Loitering Detected | Confidence: 58%
+2026-04-16 02:12:09 | [cam1] Loitering Detected | Confidence: 95%
+2026-04-16 02:12:11 | [cam2] Tag Removal Suspicious | Confidence: 66%
+2026-04-16 02:12:12 | [cam2] Loitering Detected | Confidence: 66%
+2026-04-16 02:12:19 | [cam2] Tag Removal Suspicious | Confidence: 64%
+2026-04-16 02:12:24 | [cam2] Tag Removal Suspicious | Confidence: 63%
+2026-04-16 02:12:25 | [cam2] Loitering Detected | Confidence: 64%
+2026-04-16 02:12:29 | [cam2] Tag Removal Suspicious | Confidence: 63%
+2026-04-16 02:12:30 | [cam2] Loitering Detected | Confidence: 53%
+2026-04-16 02:12:34 | [cam2] Tag Removal Suspicious | Confidence: 58%
+2026-04-16 02:12:36 | [cam2] Loitering Detected | Confidence: 63%
+2026-04-16 02:12:39 | [cam2] Tag Removal Suspicious | Confidence: 57%
+2026-04-16 02:12:41 | [cam2] Loitering Detected | Confidence: 60%
+2026-04-16 02:12:44 | [cam2] Tag Removal Suspicious | Confidence: 62%
+2026-04-16 02:12:50 | [cam2] Tag Removal Suspicious | Confidence: 56%
+2026-04-16 06:21:35 | [cam1] Shoplifting Detected (AI Model) | Confidence: 62%
+2026-04-16 06:21:44 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:21:45 | [cam1] Shoplifting Detected (AI Model) | Confidence: 74%
+2026-04-16 06:21:49 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:21:54 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:21:55 | [cam1] Shoplifting Detected (AI Model) | Confidence: 69%
+2026-04-16 06:21:59 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:22:05 | [cam1] Loitering Detected | Confidence: 91%
+2026-04-16 06:22:06 | [cam1] Shoplifting Detected (AI Model) | Confidence: 69%
+2026-04-16 06:22:11 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:22:16 | [cam1] Shoplifting Detected (AI Model) | Confidence: 84%
+2026-04-16 06:22:16 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:22:22 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:22:27 | [cam1] Shoplifting Detected (AI Model) | Confidence: 70%
+2026-04-16 06:22:27 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:22:33 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:22:37 | [cam1] Shoplifting Detected (AI Model) | Confidence: 55%
+2026-04-16 06:22:38 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:22:43 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:22:47 | [cam1] Shoplifting Detected (AI Model) | Confidence: 84%
+2026-04-16 06:22:49 | [cam1] Loitering Detected | Confidence: 95%
+2026-04-16 06:22:54 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:22:57 | [cam1] Shoplifting Detected (AI Model) | Confidence: 77%
+2026-04-16 06:22:59 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:23:04 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:23:08 | [cam1] Shoplifting Detected (AI Model) | Confidence: 78%
+2026-04-16 06:23:09 | [cam1] Loitering Detected | Confidence: 95%
+2026-04-16 06:23:15 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:23:18 | [cam1] Shoplifting Detected (AI Model) | Confidence: 70%
+2026-04-16 06:23:20 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:23:25 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:23:28 | [cam1] Shoplifting Detected (AI Model) | Confidence: 73%
+2026-04-16 06:23:30 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:23:35 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:23:38 | [cam1] Shoplifting Detected (AI Model) | Confidence: 69%
+2026-04-16 06:23:40 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:23:46 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:23:49 | [cam1] Shoplifting Detected (AI Model) | Confidence: 58%
+2026-04-16 06:23:51 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:23:56 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:23:59 | [cam1] Shoplifting Detected (AI Model) | Confidence: 52%
+2026-04-16 06:24:01 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:24:06 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:24:10 | [cam1] Shoplifting Detected (AI Model) | Confidence: 80%
+2026-04-16 06:24:12 | [cam1] Loitering Detected | Confidence: 95%
+2026-04-16 06:24:17 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:24:20 | [cam1] Shoplifting Detected (AI Model) | Confidence: 68%
+2026-04-16 06:24:22 | [cam1] Loitering Detected | Confidence: 91%
+2026-04-16 06:24:27 | [cam1] Loitering Detected | Confidence: 90%
+2026-04-16 06:24:30 | [cam1] Shoplifting Detected (AI Model) | Confidence: 51%
+2026-04-16 06:24:32 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:24:37 | [cam1] Loitering Detected | Confidence: 92%
+2026-04-16 06:24:41 | [cam1] Shoplifting Detected (AI Model) | Confidence: 51%
+2026-04-16 06:24:43 | [cam1] Loitering Detected | Confidence: 91%
+2026-04-16 06:24:48 | [cam1] Loitering Detected | Confidence: 91%
+2026-04-16 06:24:52 | [cam1] Shoplifting Detected (AI Model) | Confidence: 56%
+2026-04-16 06:24:53 | [cam1] Loitering Detected | Confidence: 92%
+2026-04-16 06:24:58 | [cam1] Loitering Detected | Confidence: 91%
+2026-04-16 06:25:02 | [cam1] Shoplifting Detected (AI Model) | Confidence: 52%
+2026-04-16 06:25:04 | [cam1] Loitering Detected | Confidence: 91%
+2026-04-16 06:25:09 | [cam1] Loitering Detected | Confidence: 90%
+2026-04-16 06:25:12 | [cam1] Shoplifting Detected (AI Model) | Confidence: 69%
+2026-04-16 06:25:15 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:25:20 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:25:23 | [cam1] Shoplifting Detected (AI Model) | Confidence: 70%
+2026-04-16 06:25:25 | [cam1] Loitering Detected | Confidence: 95%
+2026-04-16 06:25:31 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:25:33 | [cam1] Shoplifting Detected (AI Model) | Confidence: 81%
+2026-04-16 06:25:36 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:25:41 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:25:43 | [cam1] Shoplifting Detected (AI Model) | Confidence: 80%
+2026-04-16 06:25:46 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:25:52 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:25:53 | [cam1] Shoplifting Detected (AI Model) | Confidence: 81%
+2026-04-16 06:25:57 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:26:02 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:26:04 | [cam1] Shoplifting Detected (AI Model) | Confidence: 82%
+2026-04-16 06:26:07 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:26:12 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:26:14 | [cam1] Shoplifting Detected (AI Model) | Confidence: 81%
+2026-04-16 06:26:17 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:26:23 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:26:25 | [cam1] Shoplifting Detected (AI Model) | Confidence: 80%
+2026-04-16 06:26:28 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:26:33 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:26:35 | [cam1] Shoplifting Detected (AI Model) | Confidence: 46%
+2026-04-16 06:26:38 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:26:43 | [cam1] Loitering Detected | Confidence: 95%
+2026-04-16 06:26:46 | [cam1] Shoplifting Detected (AI Model) | Confidence: 75%
+2026-04-16 06:26:48 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:32:20 | [cam1] Shoplifting Detected (AI Model) | Confidence: 65%
+2026-04-16 06:32:21 | [cam1] Loitering Detected | Confidence: 92%
+2026-04-16 06:32:32 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:32:33 | [cam1] Shoplifting Detected (AI Model) | Confidence: 48%
+2026-04-16 06:32:42 | [cam1] Loitering Detected | Confidence: 94%
+2026-04-16 06:32:43 | [cam1] Shoplifting Detected (AI Model) | Confidence: 56%
+2026-04-16 06:32:49 | [cam1] Loitering Detected | Confidence: 93%
+2026-04-16 06:32:54 | [cam1] Shoplifting Detected (AI Model) | Confidence: 48%
+2026-04-16 06:33:01 | [cam1] Loitering Detected | Confidence: 94%
